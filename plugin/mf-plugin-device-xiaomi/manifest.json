@@ -1,0 +1,155 @@
+{
+  "name": "xiaomi",
+  "title": "小米音箱",
+  "version": "0.4.11",
+  "author": "MusicFree",
+  "type": "device",
+  "description": "通过小米 Mina 云 API 接入账号下的多台小爱音箱，后台扫码登录即可完成凭据配置；可选开启语音点播 NAS 曲库。",
+  "entry": {
+    "kind": "process",
+    "cmd": "deviceplugin-xiaomi"
+  },
+  "device": {
+    "protocols": [
+      "xiaomi_lan"
+    ],
+    "capabilities": [
+      "play_url",
+      "pause",
+      "resume",
+      "stop",
+      "volume",
+      "state_push",
+      "speak"
+    ],
+    "configKeys": [
+      "musicApiModels",
+      "audioId",
+      "voiceEnabled",
+      "takeoverMode",
+      "apiKey"
+    ],
+    "secretKeys": [
+      "serviceToken",
+      "userId",
+      "passToken",
+      "deviceId",
+      "ssecurity"
+    ]
+  },
+  "auth": {
+    "methods": [
+      {
+        "id": "qr",
+        "label": "扫码登录",
+        "description": "用米家 / 小爱音箱 App 扫码，登录后凭据由服务端保存，无需手工粘贴",
+        "expiresIn": 180
+      }
+    ],
+    "produces": [
+      "serviceToken",
+      "userId",
+      "passToken",
+      "deviceId",
+      "ssecurity"
+    ]
+  },
+  "permissions": {
+    "network": [
+      "api2.mina.mi.com",
+      "userprofile.mina.mi.com",
+      "account.xiaomi.com",
+      "cn.account.xiaomi.com"
+    ],
+    "secrets": [
+      "serviceToken",
+      "userId",
+      "passToken",
+      "deviceId",
+      "ssecurity"
+    ]
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "musicApiModels": {
+        "type": "array",
+        "title": "需使用 player_play_music 的型号",
+        "items": {
+          "type": "string"
+        }
+      },
+      "audioId": {
+        "type": "string",
+        "title": "player_play_music 的 audio_id"
+      },
+      "voiceEnabled": {
+        "type": "boolean",
+        "title": "开启语音点播（对小爱说播放歌曲XX时接管并播放 NAS 曲库）"
+      },
+      "apiKey": {
+        "type": "string",
+        "title": "MusicFree 用户 API Key（在 设置→用户→API Key 生成；配哪个用户就搜哪个用户的曲库）"
+      },
+      "takeoverMode": {
+        "type": "string",
+        "title": "接管模式：observe=只记录不接管 / takeover=自动接管",
+        "enum": [
+          "observe",
+          "takeover"
+        ]
+      },
+      "takeoverStrength": {
+        "type": "string",
+        "title": "压住小爱强度：normal / strong / wait",
+        "enum": [
+          "normal",
+          "strong",
+          "wait"
+        ]
+      },
+      "pullIntervalSec": {
+        "type": "integer",
+        "title": "对话轮询间隔（秒）"
+      },
+      "delayToleranceSec": {
+        "type": "integer",
+        "title": "丢弃超过多少秒的旧口令"
+      },
+      "searchLimit": {
+        "type": "integer",
+        "title": "搜索候选歌曲数量"
+      },
+      "keywords": {
+        "type": "object",
+        "title": "口令词表（短语 → 动作 play/next/prev/stop/favorite）",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "config": {
+    "musicApiModels": [],
+    "audioId": "1732418460076477549",
+    "voiceEnabled": false,
+    "takeoverMode": "observe",
+    "takeoverStrength": "normal",
+    "pullIntervalSec": 1,
+    "delayToleranceSec": 120,
+    "searchLimit": 5,
+    "keywords": {
+      "播放歌曲": "play",
+      "播放音乐": "play",
+      "放一首": "play",
+      "来一首": "play",
+      "播放": "play",
+      "下一首": "next",
+      "切歌": "next",
+      "上一首": "prev",
+      "暂停": "stop",
+      "停止播放": "stop",
+      "收藏这首": "favorite"
+    }
+  }
+}
